@@ -145,7 +145,7 @@ source:
 	tar xfz rjk-nntp-tools-$(VERSION).tar.gz
 	dpkg-source -b rjk-nntp-tools-$(VERSION)
 	rm -rf rjk-nntp-tools-$(VERSION) rjk-nntp-tools-$(VERSION).tar.gz
-
+	
 source-check: source
 	rm -rf rjk-nntp-tools-$(DEBVERSION)
 	unset CFLAGS CXXFLAGS;dpkg-source -x $(DSC)

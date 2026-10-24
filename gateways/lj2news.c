@@ -37,6 +37,7 @@
 #include <assert.h>
 #include <getopt.h>
 #include <ctype.h>
+#include <inttypes.h>
 
 #include "utils.h"
 #include "nntp.h"
@@ -365,9 +366,9 @@ static void XMLCALL character_data(void attribute((unused)) * userData,
 /* parse some bytes */
 static void parseabit(const char *path, char *buffer, size_t n, int eof) {
   if(XML_Parse(xml_parser, buffer, n, eof) == XML_STATUS_ERROR)
-    fatal(0, "%s:%d:%d: parse error: %s", path,
-          XML_GetCurrentLineNumber(xml_parser),
-          XML_GetCurrentColumnNumber(xml_parser),
+    fatal(0, "%s:%"PRIu64":%"PRIu64": parse error: %s", path,
+          XML_GetCurrentLineNumber64(xml_parser),
+          XML_GetCurrentColumnNumber64(xml_parser),
           XML_ErrorString(XML_GetErrorCode(xml_parser)));
 }
 
